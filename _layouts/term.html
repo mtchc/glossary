@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		{% include head.html %}
+	</head>
+	<body>
+		<div class="page">
+			{% include header.html %}
+			<main>
+				<article class="container">
+					<h1 class="post-title">{{ page.term }}</h1>
+                    {% if page.aka %}<p><strong>Also known as:</strong> {{ page.aka }}</p>{% endif %}
+                    <p>{{ page.definition }}</p>
+					{{ content }}
+				</article>
+				<nav class="container" aria-label="Adjacent glossary terms">
+					<div class="bottom-nav">
+						<div>
+							{% if page.previous.url %}
+							<strong>Previous <span class="collection">{{ page.collection | capitalize }}</span> Term</strong>
+							<a href="{{ page.previous.url | relative_url }}">&larr; {{page.previous.title}}</a>
+							{% else %}
+							<strong>Explore More</strong>
+							<a href="{{ '/' | relative_url }}">Go Back to the Start</a>
+							{% endif %}
+						</div>
+						<div>
+							{% if page.next.url %}
+							<strong>Next <span class="collection">{{ page.collection | capitalize }}</span> Term</strong>
+							<a href="{{ page.next.url | relative_url }}">{{page.next.title}} &rarr;</a>
+							{% else %}
+							<strong>Explore More</strong>
+							<a href="{{ '/' | relative_url }}">Go Back to the Start</a>
+							{% endif %}
+						</div>
+					</div>
+				</nav>
+			</main>
+			{% include footer.html %}
+		</div>
+	</body>
+</html>
